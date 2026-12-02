@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- SEO: замените текст на описание вашего бизнеса (до ~155 символов) -->
+<meta name="description" content="Кофейня, барбершоп и магазин электроники: меню, цены, галерея, отзывы и контакты. Работаем ежедневно, запись и заказ онлайн.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#111111">
+<!-- После публикации замените на ваш настоящий адрес -->
+<link rel="canonical" href="https://ВАШ-САЙТ.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Витрина шаблонов: кофейня, барбершоп, электроника">
+<meta property="og:description" content="Меню, цены, галерея, отзывы и контакты.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop">
+<!-- Безопасность: разрешены только свои стили/скрипт страницы, шрифты Google и фото Unsplash -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https://images.unsplash.com data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Витрина шаблонов: кофейня, барбершоп, электроника</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,Arial,sans-serif;line-height:1.6;background:var(--bg,#222);color:var(--fg,#fff);transition:background .9s ease;overflow-x:hidden}
+a{color:inherit}
+:target{scroll-margin-top:80px}
+
+/* ---------- Цветовые темы (редактируйте здесь) ---------- */
+.coffee{--bg:#f6ecdc;--bg2:#ecd9bd;--fg:#3a281d;--card:#fffaf1;--bd:rgba(111,69,40,.14);--ac:#c07a33;--ac2:#6f4528;--mu:#85705f;--on:#fff}
+.barber{--bg:#0d0d0f;--bg2:#17171b;--fg:#f1ede4;--card:#1d1d21;--bd:rgba(212,175,88,.2);--ac:#d9b25c;--ac2:#8f6f1f;--mu:#a09b8e;--on:#17130a}
+.tech{--bg:#050f24;--bg2:#09204a;--fg:#e8f3ff;--card:#0d2650;--bd:rgba(45,224,255,.2);--ac:#2de0ff;--ac2:#2a6bff;--mu:#8da6c9;--on:#031225}
+
+/* ---------- Живой фон: светящиеся шары + узор ---------- */
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;background:var(--ac);transition:background 1s;animation:float 18s ease-in-out infinite alternate}
+.orb:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax}
+.orb:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;top:30vh;background:var(--ac2);animation-duration:23s}
+.orb:nth-child(3){width:30vmax;height:30vmax;left:30vw;bottom:-14vmax;animation-duration:27s}
+@keyframes float{to{transform:translate(7vw,-6vh) scale(1.18)}}
+#bg::after{content:'';position:absolute;inset:0}
+.coffee #bg::after{background:radial-gradient(rgba(111,69,40,.14) 1.4px,transparent 1.6px) 0 0/26px 26px}
+.barber #bg::after{background:repeating-linear-gradient(45deg,rgba(217,178,92,.05) 0 2px,transparent 2px 20px)}
+.tech #bg::after{background:linear-gradient(rgba(45,224,255,.08) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(90deg,rgba(45,224,255,.08) 1px,transparent 1px) 0 0/50px 50px}
+
+/* ---------- Шапка: логотип, вкладки, контакты ---------- */
+header.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4%;background:rgba(12,12,14,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1)}
+#logo{font:700 21px 'Playfair Display',serif;color:#fff;white-space:nowrap;min-width:150px}
+#tabs{display:flex;gap:6px}
+#tabs button,.cbtn{border:0;border-radius:999px;padding:10px 20px;cursor:pointer;font:500 14px Montserrat,sans-serif;transition:.3s}
+#tabs button{background:transparent;color:#ddd}
+#tabs button:hover{background:rgba(255,255,255,.15)}
+#tabs button.on{background:#fff;color:#1a1a1a;box-shadow:0 4px 18px rgba(255,255,255,.3)}
+.cbtn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);font-weight:700;min-width:150px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.cbtn:hover{transform:translateY(-2px)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.drawer{position:absolute;top:calc(100% + 10px);right:4%;width:min(390px,calc(100vw - 24px));background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:24px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-14px) scale(.96);transform-origin:top right;transition:.35s ease}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer h3{font:700 24px 'Playfair Display',serif;margin-bottom:12px}
+.drawer li{list-style:none;margin:10px 0;font-size:15px}
+.drawer .soc a{display:inline-block;margin:6px 6px 0 0;padding:7px 14px;border-radius:999px;border:1px solid var(--bd);font-size:13px;text-decoration:none;transition:.25s}
+.drawer .soc a:hover{background:var(--ac);color:var(--on)}
+
+/* ---------- Переход между шаблонами: fade + slide + scale ---------- */
+.panel{display:none;opacity:0;transform:translateY(28px) scale(.97);transition:opacity .6s ease-in-out,transform .6s ease-in-out}
+.panel.show{display:block}
+.panel.in{opacity:1;transform:none}
+.panel.out{opacity:0;transform:translateY(-28px) scale(1.02)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:92vh;display:flex;align-items:center;padding:80px 6% 140px;color:#fff;background-color:#222;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero h1{font:700 clamp(38px,6.5vw,80px)/1.05 'Playfair Display',serif;max-width:780px;text-shadow:0 6px 40px rgba(0,0,0,.4)}
+.hero p{max-width:540px;margin-top:20px;font-size:18px;opacity:.94}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.chip{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);font-size:14px}
+.btn{display:inline-block;margin-top:30px;padding:15px 34px;border-radius:999px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.3s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 38px rgba(0,0,0,.4)}
+.btn.sm{margin:8px 8px 0 0;padding:11px 22px;font-size:14px}
+
+/* ---------- Секции, волны-переходы ---------- */
+.s{padding:80px 6%;max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.wave{display:block;width:100%;height:70px;margin-bottom:-1px}
+.wave path{fill:var(--bg2)}
+.wave.flip{transform:scaleY(-1);margin:-1px 0 0}
+h2{font:700 clamp(28px,4vw,46px)/1.15 'Playfair Display',serif;margin-bottom:14px}
+h2::after{content:'';display:block;width:64px;height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--ac),var(--ac2));transform:scaleX(0);transform-origin:left;transition:transform .9s ease .3s}
+h2.vis::after{transform:scaleX(1)}
+.sub{color:var(--mu);max-width:560px;margin-bottom:40px}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.18);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-9px);box-shadow:0 26px 56px rgba(0,0,0,.32)}
+.card .b{padding:22px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--mu);font-size:15px}
+.pad{padding:28px}
+.ico{font-size:36px;display:inline-block;margin-bottom:6px}
+/* Карточка товара с фото */
+.ph{position:relative;height:230px;overflow:hidden;background:linear-gradient(135deg,var(--ac2),var(--ac))}
+.ph::before{content:attr(data-e);position:absolute;inset:0;display:grid;place-items:center;font-size:60px;opacity:.7}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.card:hover .ph img{transform:scale(1.09)}
+.tag{position:absolute;z-index:2;right:14px;top:14px;padding:7px 15px;border-radius:999px;background:rgba(10,10,10,.65);backdrop-filter:blur(8px);color:#fff;font-weight:700;font-size:15px}
+.card .btn{margin-top:16px;padding:10px 22px;font-size:14px}
+/* Галерея */
+.gal{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.gal div{border-radius:24px;overflow:hidden;height:230px;background:linear-gradient(135deg,var(--ac2),var(--ac))}
+.gal div:nth-child(1),.gal div:nth-child(6){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,filter .6s}
+.gal div:hover img{transform:scale(1.08);filter:brightness(1.12) saturate(1.1)}
+.stars{color:var(--ac);letter-spacing:2px}
+.contacts{background:var(--card);border:1px solid var(--bd);border-radius:30px;padding:46px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.contacts li{list-style:none;margin:12px 0;font-size:17px}
+footer{padding:36px 6%;border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mu);font-size:14px}
+footer b{font:700 21px 'Playfair Display',serif;color:var(--fg)}
+
+/* ---------- Появление при прокрутке ---------- */
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .8s ease,transform .8s ease}
+.rv.vis{opacity:1;transform:none}
+.rv.done{transition:transform .35s,box-shadow .35s;transition-delay:0s!important}
+
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}.gal div:nth-child(1),.gal div:nth-child(6){grid-column:span 2}}
+@media(max-width:700px){#logo{display:none}header.top{justify-content:center}#tabs button{padding:9px 12px;font-size:12.5px}.cbtn{min-width:0;padding:9px 14px}.cbtn span{display:none}.contacts{padding:28px}.drawer{right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="coffee">
+
+<div id="bg"><i class="orb"></i><i class="orb"></i><i class="orb"></i></div>
+
+<header class="top">
+  <div id="logo"></div>
+  <nav id="tabs"></nav>
+  <button class="cbtn" id="cbtn" aria-expanded="false" aria-controls="drawer">📞 <span>Контакты</span></button>
+  <div class="drawer" id="drawer" role="dialog" aria-label="Контакты"></div>
+</header>
+<main id="stage"></main>
+<noscript><p style="padding:40px;color:#fff">Для просмотра сайта включите JavaScript. Кофейня, барбершоп и магазин электроники: меню, цены, отзывы и контакты.</p></noscript>
+
+<script>
+/* ==================== КОНТАКТЫ (общие для всех шаблонов) ==================== */
+const CONTACTS = {
+  phone:   '[ЗДЕСЬ ВАШ ТЕЛЕФОН]',
+  email:   '[ЗДЕСЬ ВАША ПОЧТА]',
+  address: '[ЗДЕСЬ ВАШ АДРЕС]',
+  social: [['Instagram','#'],['Telegram','#'],['WhatsApp','#'],['VK','#']] // название + ссылка
+};
+
+/* Фото Unsplash: чтобы заменить, поменяйте ID после /photo- */
+const U = (id, w = 1000) => `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
+
+/* ==================== ДАННЫЕ ШАБЛОНОВ (тексты, цены, фото) ==================== */
+const SITES = [
+{
+  id:'coffee', tab:'☕ Кофейня', logo:'Caramel & Bean', emoji:'☕', buy:'Заказать',
+  hero:'1495474472287-4d71bcdd2085',
+  title:'Кофе, рядом с которым хочется задержаться',
+  slogan:'Зёрна обжариваем каждое утро, десерты печём сами.',
+  cta:'Заказать', ctaLink:'#menu-coffee',
+  stats:['С 2018 года','40+ напитков','4,9 ★ в картах'],
+  about:'Мы — небольшая кофейня с обжаркой на месте. Работаем с фермерами напрямую и готовим напитки так, как любим пить сами.',
+  adv:[['🌱','Свои зёрна','Прямые поставки из Эфиопии и Колумбии'],['🔥','Свежая обжарка','Партия обжаривается в день заказа'],['🥐','Выпечка','Круассаны и десерты готовим каждое утро']],
+  itemsTitle:'Меню', itemsSub:'Любимое наших гостей',
+  items:[['Флэт уайт','260 ₽','Двойной эспрессо и бархатное молоко','1509042239860-f550ce710b93'],
+         ['Капучино','240 ₽','Плотная пенка и латте-арт','1514432324607-a09d9b4aefdd'],
+         ['Морковный торт','340 ₽','Крем на сливочном сыре, грецкий орех','1578985545062-69928b1d9587'],
+         ['Миндальный круассан','230 ₽','Слоёный, с франжипаном','1555507036-ab1f4038808a']],
+  gallery:['1554118811-1e0d58224f24','1447933601403-0c6688de566e','1501339847302-ac426a4a7cbb','1442512595331-e89e73853f31','1495474472287-4d71bcdd2085','1509042239860-f550ce710b93'],
+  reviews:[['Анна','Лучший флэт уайт в городе, а круассаны заканчиваются к обеду.'],['Игорь','Уютно, тихо, быстрый вайфай. Работаю здесь по два дня в неделю.'],['Мария','Взяла зёрна домой: вкус тот же, что в чашке.']]
+},
+{
+  id:'barber', tab:'✂️ Барбершоп', logo:'IRON & GOLD', emoji:'✂️', buy:'Записаться',
+  hero:'1503951914875-452162b0f3f1',
+  title:'Стрижка, после которой вас замечают',
+  slogan:'Классические и современные стрижки, оформление бороды, горячее бритьё.',
+  cta:'Записаться', ctaLink:'#contacts-barber',
+  stats:['6 мастеров','5 000+ клиентов','Запись за 1 минуту'],
+  about:'Барбершоп для тех, кто ценит точную работу. Мастера со стажем от 6 лет, стерильные инструменты и кофе, пока вы ждёте.',
+  adv:[['🏆','Опытные мастера','Стаж от 6 лет, постоянные курсы'],['🧼','Стерильность','Инструменты обрабатываем при вас'],['⏱','Без очередей','Работаем строго по записи']],
+  itemsTitle:'Услуги', itemsSub:'Цена включает мытьё головы и укладку',
+  items:[['Мужская стрижка','1 800 ₽','Машинка и ножницы, мытьё, укладка','1585747860715-2ba37e788b70'],
+         ['Борода','1 200 ₽','Форма, контур, уход маслом','1599351431202-1e0f0137899a'],
+         ['Королевское бритьё','1 600 ₽','Опасная бритва и горячие полотенца','1621605815971-fbc98d665033'],
+         ['Стрижка + борода','2 700 ₽','Полный образ за один визит','1622286342621-4bd786c2447c']],
+  gallery:['1622286342621-4bd786c2447c','1503951914875-452162b0f3f1','1605497788044-5a32c7078486','1532710093739-9470acff878f','1585747860715-2ba37e788b70','1621605815971-fbc98d665033'],
+  reviews:[['Дмитрий','Хожу уже два года. Всегда выхожу с той стрижкой, которую просил.'],['Сергей','Бороду привели в порядок за полчаса, ощущение как из кино.'],['Артём','Приятная атмосфера и честные цены.']]
+},
+{
+  id:'tech', tab:'🔌 Электроника', logo:'VOLT.store', emoji:'🔌', buy:'Купить',
+  hero:'1518770660439-4636190af475',
+  title:'Техника, которая работает так же умно, как вы',
+  slogan:'Ноутбуки, смартфоны и аудио с официальной гарантией и доставкой за день.',
+  cta:'В каталог', ctaLink:'#menu-tech',
+  stats:['Гарантия 2 года','Доставка за 1 день','Рассрочка 0%'],
+  about:'Мы подбираем технику под задачи, а не под рекламу. Помогаем выбрать, настроить и обслуживаем после покупки.',
+  adv:[['🛡','Гарантия 2 года','Обмен или ремонт без споров'],['🚚','Доставка за день','По городу, самовывоз за 15 минут'],['💬','Консультация','Эксперт отвечает в мессенджере']],
+  itemsTitle:'Каталог', itemsSub:'Популярные позиции этой недели',
+  items:[['Ультрабук 14″','89 990 ₽','16 ГБ ОЗУ, 1 ТБ SSD, 12 часов работы','1496181133206-80ce9b88a853'],
+         ['Беспроводные наушники','14 990 ₽','Шумоподавление, 30 часов','1505740420928-5e560c06d30e'],
+         ['Смартфон 256 ГБ','64 990 ₽','OLED-экран, быстрая зарядка','1511707171634-5f897ff02aa9'],
+         ['Смарт-часы','19 990 ₽','Пульс, GPS, неделя без зарядки','1546868871-7041f2a55e12']],
+  gallery:['1593642632823-8f785ba67e45','1550009158-9ebf69173e03','1519389950473-47ba0277781c','1526738549149-8e07eca6c147','1587829741301-dc798b83add3','1527864550417-7fd91fc51a46'],
+  reviews:[['Олег','Помогли выбрать ноутбук для монтажа, не продав лишнего.'],['Екатерина','Привезли наушники в тот же день, всё как в описании.'],['Максим','Менеджер разобрался с гарантией за пять минут.']]
+}];
+
+/* ==================== РЕНДЕР ==================== */
+const img = (id, w, alt = '') => `<img src="${U(id, w)}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer">`;
+/* если фото не загрузилось, оно скрывается и остаётся цветной блок */
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true);
+/* Защита: экранирование текста и проверка ссылок (разрешены только http, https, tel, mailto и #) */
+const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const safeUrl = u => /^(https?:|mailto:|tel:|#)/i.test(String(u).trim()) ? esc(String(u).trim()) : '#';
+const digits = s => s.replace(/[^\d+]/g, '');
+const rv = i => `class="rv" style="transition-delay:${i * .12}s"`;
+const wave = f => `<svg class="wave ${f}" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,50 C220,100 420,0 700,45 C980,90 1200,20 1440,55 L1440,90 L0,90Z"/></svg>`;
+
+function render(s) {
+  const c = CONTACTS;
+  return `
+  <div class="panel ${s.id}" id="p-${s.id}">
+    <header class="hero" style="background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.62)),url('${U(s.hero, 1600)}'),linear-gradient(135deg,var(--ac2),var(--ac))">
+      <div><h1>${s.title}</h1><p>${s.slogan}</p><a class="btn" href="${s.ctaLink}">${s.cta}</a>
+      <div class="chips">${s.stats.map(t => `<span class="chip">${t}</span>`).join('')}</div></div>
+    </header>
+
+    <section class="s">
+      <h2 class="rv">${s.id === 'tech' ? 'Почему мы' : 'О нас'}</h2>
+      <p class="sub rv">${s.about}</p>
+      <div class="grid">${s.adv.map((a, i) => `<div class="card pad rv" style="transition-delay:${i * .12}s"><span class="ico">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('')}</div>
+    </section>
+
+    ${wave('')}
+    <div class="alt"><section class="s" id="menu-${s.id}">
+      <h2 class="rv">${s.itemsTitle}</h2><p class="sub rv">${s.itemsSub}</p>
+      <div class="grid">${s.items.map((t, i) => `<article class="card rv" style="transition-delay:${i * .12}s"><div class="ph" data-e="${s.emoji}">${img(t[3], 800, t[0])}<span class="tag">${t[1]}</span></div><div class="b"><h3>${t[0]}</h3><p>${t[2]}</p><a class="btn" href="#contacts-${s.id}">${s.buy}</a></div></article>`).join('')}</div>
+    </section></div>
+    ${wave('flip')}
+
+    <section class="s">
+      <h2 class="rv">Галерея</h2>
+      <div class="gal">${s.gallery.map((g, i) => `<div ${rv(i % 4)}>${img(g, 900)}</div>`).join('')}</div>
+    </section>
+
+    ${wave('')}
+    <div class="alt"><section class="s">
+      <h2 class="rv">Отзывы</h2>
+      <div class="grid">${s.reviews.map((r, i) => `<div class="card pad rv" style="transition-delay:${i * .12}s"><div class="stars">★★★★★</div><p style="margin:10px 0;color:var(--fg)">«${r[1]}»</p><b>${r[0]}</b></div>`).join('')}</div>
+    </section></div>
+    ${wave('flip')}
+
+    <section class="s" id="contacts-${s.id}">
+      <h2 class="rv">Контакты</h2>
+      <div class="contacts rv"><ul>${contactList()}</ul>${actions()}</div>
+    </section>
+
+    <footer><b>${s.logo}</b><span>📞 ${esc(c.phone)} · ✉️ ${esc(c.email)} · 📍 ${esc(c.address)}</span></footer>
+  </div>`;
+}
+
+function contactList() {
+  const c = CONTACTS;
+  return `<li>📞 Телефон: <b>${esc(c.phone)}</b></li><li>✉️ Почта: <b>${esc(c.email)}</b></li><li>📍 Адрес: <b>${esc(c.address)}</b></li>
+  <li>💬 Соцсети: ${c.social.map(x => `<a href="${safeUrl(x[1])}" target="_blank" rel="noopener noreferrer"><b>${esc(x[0])}</b></a>`).join(' / ')}</li>`;
+}
+function actions() {
+  const c = CONTACTS;
+  return `<a class="btn sm" href="tel:${esc(digits(c.phone))}">Позвонить</a>
+  <a class="btn sm" href="mailto:${esc(c.email)}">Написать</a>
+  <a class="btn sm" href="https://www.google.com/maps/search/${encodeURIComponent(c.address)}" target="_blank" rel="noopener noreferrer">Показать на карте</a>`;
+}
+
+/* ==================== ШАПКА: окно контактов ==================== */
+const stage = document.getElementById('stage'), tabs = document.getElementById('tabs'),
+      drawer = document.getElementById('drawer'), cbtn = document.getElementById('cbtn'),
+      logo = document.getElementById('logo');
+drawer.innerHTML = `<h3>Контакты</h3><ul>${contactList()}</ul>${actions()}`;
+const toggle = open => { drawer.classList.toggle('open', open); cbtn.setAttribute('aria-expanded', open); };
+cbtn.addEventListener('click', () => toggle(!drawer.classList.contains('open')));
+document.addEventListener('click', e => { if (!drawer.contains(e.target) && !cbtn.contains(e.target)) toggle(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+
+/* ==================== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==================== */
+stage.innerHTML = SITES.map(render).join('');
+tabs.innerHTML = SITES.map(s => `<button data-id="${s.id}">${s.tab}</button>`).join('');
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); setTimeout(() => e.target.classList.add('done'), 1400); }
+}), { threshold: .12 });
+let current = null, busy = false;
+
+function show(id) {
+  if (busy || id === current) return;
+  const s = SITES.find(x => x.id === id), next = document.getElementById('p-' + id), prev = current && document.getElementById('p-' + current);
+  busy = true; toggle(false);
+  document.body.className = id; logo.textContent = s.logo;
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  const enter = () => {
+    next.classList.add('show'); window.scrollTo({ top: 0, behavior: 'instant' });
+    next.querySelectorAll('.rv:not(.vis)').forEach(el => io.observe(el));
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('in')));
+    current = id; try { history.replaceState(null, '', '#' + id); } catch (e) {} setTimeout(() => busy = false, 650);
+  };
+  if (prev) { prev.classList.remove('in'); prev.classList.add('out'); setTimeout(() => { prev.classList.remove('show', 'out'); enter(); }, 600); }
+  else enter();
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.id); });
+show(SITES.some(s => '#' + s.id === location.hash) ? location.hash.slice(1) : SITES[0].id);
+</script>
+</body>
+</html>
